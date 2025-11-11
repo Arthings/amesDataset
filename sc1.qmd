@@ -1,0 +1,68 @@
+
+```{python}
+import pandas as pd
+import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+from pathlib import Path
+
+from skrub import TableReport, TableVectorizer
+```
+
+
+```{python}
+ds_path = Path(
+    "/home/arthings/big_partition/data/amesHousing"
+)
+
+df = pd.read_csv(list(ds_path.glob("*.csv"))[0])
+```
+
+
+```{python}
+
+df = df.drop(columns = ["Alley", "Misc Feature"])
+```
+
+
+```{python}
+vectorized = TableVectorizer(drop_null_fraction=0).fit_transform(df)
+y = vectorized.pop("SalePrice")
+X = vectorized
+```
+
+
+
+```{python}
+from sklearn.decomposition import PCA
+from sklearn.preprocessing import MinMaxScaler
+
+scaler = MinMaxScaler()
+scaled = scaler.fit_transform(X)
+pca = PCA(n_components=30)
+pca.fit(scaled)
+
+
+plt.bar(x = [f"pca{i}" for i in range(30)],height=pca.explained_variance_ratio_)
+```
+
+
+
+```{python}
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import cross_validate
+
+lr = LinearRegression()
+
+results = cross_validate(lr, scaled, y, scoring = ["r2", "neg_mean_squared_error"])
+results
+```
+
+
+```{python}
+lr = LinearRegression()
+
+results = cross_validate(lr, pca.fit_transform(scaled), y, scoring = ["r2", "neg_mean_squared_error"])
+results
+```

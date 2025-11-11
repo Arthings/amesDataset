@@ -1,0 +1,11 @@
+pandas
+numpy
+seaborn
+matplotlib
+scikit-learn
+skrub
+plotly
+ipykernel
+tqdm
+typer
+lazypredict
