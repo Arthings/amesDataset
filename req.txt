@@ -9,3 +9,6 @@ ipykernel
 tqdm
 typer
 lazypredict
+
+torch
+lightning

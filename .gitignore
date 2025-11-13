@@ -2,3 +2,5 @@
 *.ipynb*
 *.csv
 *.log
+__pycache__
+*_logs

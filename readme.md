@@ -21,3 +21,11 @@ You can then run the code using uv with the following line :
 uv run code.py
 ```
 
+## Deep Learning
+
+A neural network has been used has well in order to show off a wide range of ML algorithms.
+The MSE  computed on the validation set are good. 
+In order to make it different than a simple linear regression, we added one hidden layer with 1000 neurons, with a dropout rate of 50%.
+
+
+
